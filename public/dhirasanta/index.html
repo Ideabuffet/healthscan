@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Й.С. Дгірашанта Дас Ґосвамі — мапа подорожей і цифри життя</title>
+<meta name="description" content="Інтерактивна меморіальна сторінка, присвячена Його Святості Дгірашанті Дасу Ґосвамі: мапа духовних подорожей та головні цифри життя у служінні." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --night1:#160e2e; --night2:#0a0913; --ink:#0a0913;
+    --gold:#f6c873; --gold-soft:#ffe6b0; --saffron:#f4922e;
+    --lotus:#f7a8c4; --text:#efe9ff; --muted:#b9b1d6;
+    --line:rgba(246,200,115,.28);
+    --card:rgba(255,255,255,.04);
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #2a1c52 0%, rgba(42,28,82,0) 60%),
+      radial-gradient(900px 600px at 85% 20%, rgba(244,146,46,.10) 0%, rgba(0,0,0,0) 55%),
+      linear-gradient(180deg, var(--night1) 0%, var(--night2) 55%, var(--ink) 100%);
+    color:var(--text);
+    font-family:'Hanken Grotesk',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:.01em}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:96vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 0 50px}
+  .medallion{width:150px;height:150px;margin-bottom:26px;filter:drop-shadow(0 0 26px rgba(246,200,115,.45))}
+  .eyebrow{letter-spacing:.42em;text-transform:uppercase;font-size:12px;color:var(--gold);opacity:.9}
+  .hero h1{font-size:clamp(40px,7vw,82px);line-height:1.02;margin:14px 0 6px;
+    background:linear-gradient(180deg,#fff 0%,var(--gold-soft) 55%,var(--gold) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .title-uk{font-size:clamp(17px,2.4vw,22px);color:var(--muted);font-weight:300}
+  .dates{margin-top:22px;display:inline-flex;align-items:center;gap:16px;font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.6vw,26px);color:var(--gold-soft)}
+  .dates span{opacity:.55;font-size:.7em}
+  .lead{max-width:680px;margin:26px auto 0;color:var(--muted);font-size:17px}
+  .scrollcue{margin-top:46px;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);opacity:.7;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(7px);opacity:.95}}
+
+  .section{padding:64px 0}
+  .section-head{text-align:center;margin-bottom:40px}
+  .section-head h2{font-size:clamp(30px,4.4vw,46px);margin:0 0 8px}
+  .section-head p{color:var(--muted);margin:0;font-size:16px}
+  .kicker{letter-spacing:.34em;text-transform:uppercase;font-size:11px;color:var(--gold);opacity:.85;margin-bottom:10px}
+
+  /* ---------- NUMBERS ---------- */
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .num{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 18px;text-align:center;
+    position:relative;overflow:hidden;backdrop-filter:blur(4px);transition:transform .4s ease,border-color .4s}
+  .num:hover{transform:translateY(-4px);border-color:rgba(246,200,115,.6)}
+  .num .val{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(38px,5.4vw,58px);line-height:1;
+    background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .num .lbl{margin-top:10px;font-size:13.5px;color:var(--muted)}
+  .num .sub{margin-top:4px;font-size:11.5px;color:rgba(185,177,214,.65)}
+
+  /* ---------- MAP ---------- */
+  .mapcard{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(20,14,46,.7),rgba(10,9,19,.85))}
+  .mapcanvas-holder{position:relative;width:100%}
+  canvas#map{display:block;width:100%;height:auto}
+  .maphint{position:absolute;top:14px;left:16px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);opacity:.7;pointer-events:none}
+  .tip{position:absolute;transform:translate(-50%,-128%);background:rgba(13,10,28,.95);border:1px solid var(--line);
+    border-radius:12px;padding:10px 13px;min-width:150px;max-width:230px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:5}
+  .tip .ty{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:18px;line-height:1}
+  .tip .tp{font-weight:600;font-size:13px;margin-top:3px}
+  .tip .tt{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
+
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:center}
+  .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;font-size:13px;color:var(--muted);cursor:pointer;transition:all .25s;background:var(--card)}
+  .chip:hover,.chip.active{color:#1a1033;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-color:transparent;font-weight:600}
+  .chip b{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:15px}
+  .chip:hover b,.chip.active b{color:#5a3d00}
+
+  .detail{margin-top:22px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px 24px;min-height:96px}
+  .detail .dyear{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:30px;line-height:1}
+  .detail .dplace{font-weight:600;font-size:15px;margin-top:2px;color:var(--gold-soft)}
+  .detail .dtitle{font-family:'Cormorant Garamond',serif;font-size:22px;margin:10px 0 6px}
+  .detail .dtext{color:var(--muted);font-size:15px;margin:0}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative;max-width:820px;margin:0 auto;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(180deg,var(--gold),rgba(246,200,115,.15))}
+  .tl{position:relative;padding:0 0 30px 8px}
+  .tl::before{content:"";position:absolute;left:-31px;top:5px;width:13px;height:13px;border-radius:50%;
+    background:var(--gold);box-shadow:0 0 0 5px rgba(246,200,115,.16)}
+  .tl .y{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:20px}
+  .tl h4{margin:2px 0 5px;font-size:17px;font-weight:600}
+  .tl p{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* ---------- LEGACY ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .lcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .lcard .ico{font-size:26px}
+  .lcard h4{margin:10px 0 6px;font-size:17px;font-weight:600}
+  .lcard p{margin:0;color:var(--muted);font-size:14px}
+
+  /* ---------- MANTRA / CLOSE ---------- */
+  .mantra{text-align:center;border:1px solid var(--line);border-radius:22px;padding:46px 26px;
+    background:radial-gradient(700px 320px at 50% 0%, rgba(244,146,46,.12), rgba(0,0,0,0))}
+  .mantra .om{font-size:46px;color:var(--gold);filter:drop-shadow(0 0 18px rgba(246,200,115,.5))}
+  .mantra p{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3vw,30px);line-height:1.5;margin:18px auto 0;max-width:680px;color:var(--gold-soft)}
+  .mantra small{display:block;margin-top:18px;color:var(--muted);font-size:14px}
+  footer{text-align:center;padding:48px 0 70px;color:var(--muted);font-size:13px}
+  footer a{color:var(--gold);text-decoration:none}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:860px){ .nums{grid-template-columns:repeat(2,1fr)} .grid3{grid-template-columns:1fr} }
+  @media(max-width:520px){ .num .lbl{font-size:12.5px} .dates{gap:10px} }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<!-- HERO -->
+<header class="hero wrap">
+  <svg class="medallion" viewBox="0 0 120 120" aria-hidden="true">
+    <defs>
+      <radialGradient id="g1" cx="50%" cy="42%" r="60%">
+        <stop offset="0%" stop-color="#fff6e0"/><stop offset="55%" stop-color="#f6c873"/><stop offset="100%" stop-color="#f4922e"/>
+      </radialGradient>
+    </defs>
+    <circle cx="60" cy="60" r="56" fill="none" stroke="url(#g1)" stroke-width="1.4" opacity=".7"/>
+    <circle cx="60" cy="60" r="48" fill="none" stroke="url(#g1)" stroke-width=".7" opacity=".4"/>
+    <!-- lotus -->
+    <g fill="url(#g1)" transform="translate(60,72)">
+      <path d="M0,-30 C6,-14 6,-4 0,2 C-6,-4 -6,-14 0,-30 Z"/>
+      <path d="M0,-2 C12,-16 22,-18 26,-14 C24,-4 14,2 2,2 Z"/>
+      <path d="M0,-2 C-12,-16 -22,-18 -26,-14 C-24,-4 -14,2 -2,2 Z"/>
+      <path d="M0,0 C20,-6 32,-2 34,4 C28,12 14,12 4,6 Z" opacity=".92"/>
+      <path d="M0,0 C-20,-6 -32,-2 -34,4 C-28,12 -14,12 -4,6 Z" opacity=".92"/>
+      <ellipse cx="0" cy="6" rx="10" ry="6"/>
+    </g>
+  </svg>
+  <div class="eyebrow">Його Святість • His Holiness</div>
+  <h1>Дгірашанта Дас Ґосвамі</h1>
+  <div class="title-uk serif">Dhirasanta Das Goswami Maharaj</div>
+  <div class="dates">1972 <span>служіння</span> 2026</div>
+  <p class="lead">Учень Й.Б.С. А.Ч. Бгактіведанти Свамі Прабгупади, піонер-проповідник, духовний учитель.
+  26 червня 2026 року Махараджа залишив тіло. Ця сторінка — мапа його духовних подорожей і головні цифри життя, прожитого у відданому служінні.</p>
+  <div class="scrollcue">прокрутіть нижче ↓</div>
+</header>
+
+<!-- NUMBERS -->
+<section class="section wrap" id="numbers">
+  <div class="section-head reveal">
+    <div class="kicker">Цифри життя</div>
+    <h2>Життя у числах</h2>
+    <p>Кожне число — це роки молитви, мандрів і служіння іншим.</p>
+  </div>
+  <div class="nums" id="numgrid"></div>
+</section>
+
+<!-- MAP -->
+<section class="section wrap" id="map-sec">
+  <div class="section-head reveal">
+    <div class="kicker">Мапа подорожей</div>
+    <h2>Шлях довкола світу</h2>
+    <p>Наведіть або торкніться точок на мапі — або оберіть етап нижче.</p>
+  </div>
+  <div class="mapcard reveal">
+    <div class="mapcanvas-holder">
+      <canvas id="map"></canvas>
+      <div class="maphint">Лондон → Індія → Європа → Балтія → Україна</div>
+      <div class="tip" id="tip"></div>
+    </div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="detail" id="detail">
+    <div class="dyear">Оберіть етап шляху</div>
+    <p class="dtext">Натисніть на точку мапи або на мітку року, щоб дізнатися більше про кожен етап подорожі Махараджі.</p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section wrap" id="timeline-sec">
+  <div class="section-head reveal">
+    <div class="kicker">Хронологія</div>
+    <h2>Етапи відданого життя</h2>
+  </div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- LEGACY -->
+<section class="section wrap" id="legacy">
+  <div class="section-head reveal">
+    <div class="kicker">Спадщина</div>
+    <h2>Чим він ділився зі світом</h2>
+  </div>
+  <div class="grid3" id="legacygrid"></div>
+</section>
+
+<!-- MANTRA -->
+<section class="section wrap">
+  <div class="mantra reveal">
+    <div class="om">ॐ</div>
+    <p>Харе Крішна Харе Крішна Крішна Крішна Харе Харе<br/>Харе Рама Харе Рама Рама Рама Харе Харе</p>
+    <small>Маха-мантра, яку Махараджа оспівував щодня — 16 кіл на 108-намистинній джапа-малі.</small>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>Зі вдячністю та любов'ю пам'яті Й.С. Дгірашанти Даса Ґосвамі (1972&nbsp;—&nbsp;26.06.2026).</p>
+  <p>Джерела: dhirasantagoswami.com · iskconleaders.com · ISKCON Sannyasa Ministry · bandcamp.com/dhirasantadasagoswami</p>
+</footer>
+
+<script src="land.js"></script>
+<script>
+/* ============ DATA ============ */
+const NUMBERS = [
+  {to:54,  lbl:"років відданого служіння", sub:"від 1972 до 2026"},
+  {to:1972,lbl:"рік зустрічі зі свідомістю Крішни", sub:"храм Радги-Крішни, Лондон", plain:true},
+  {to:11,  lbl:"років у санньясі", sub:"від 21 лютого 2015"},
+  {to:4,   lbl:"ашрами життя", sub:"брахмачарі · ґріхастга · ванапрастга · санньяса"},
+  {to:3,   lbl:"країни учнів", sub:"Британія · Балтія · Україна"},
+  {to:108, lbl:"намистин на джапа-малі", sub:"щоденна медитація"},
+  {to:16,  lbl:"кіл джапи на день", sub:"обітниця оспівування"},
+  {to:2,   lbl:"музичні альбоми", sub:"«Above and Beyond» · «The Big Wheel»"},
+];
+
+const JOURNEY = [
+  {year:"1972", place:"Лондон, Велика Британія", lat:51.51, lon:-0.13,
+   title:"Початок шляху", text:"Прийшов до свідомості Крішни і приєднався до храму Радги-Крішни на Бері-Плейс. Прийняв чернецтво (брахмачарі) та служив командиром храму."},
+  {year:"1970-ті", place:"Вріндаван, Індія", lat:27.58, lon:77.69,
+   title:"Свята дгама", text:"Паломництва святими місцями Індії та занурення у традицію бгакті за вказівками Шріли Прабгупади."},
+  {year:"1970–80-ті", place:"Майяпур, Індія", lat:23.42, lon:88.39,
+   title:"Духовна столиця", text:"Розбудова проєктів ISKCON та духовна практика у світовому центрі руху на берегах Ґанґи."},
+  {year:"десятиліття", place:"Європа", lat:50.0, lon:14.4,
+   title:"Піонер-проповідник", text:"Як піонер-проповідник Шріли Прабгупади поширював свідомість Крішни Європою — крізь ашрами ґріхастги та ванапрастги."},
+  {year:"2015", place:"Майяпур, Індія", lat:23.42, lon:88.39,
+   title:"Прийняття санньяси", text:"21 лютого 2015 року прийняв санньясу від Й.С. Бгакті Чайтан'я Свамі й отримав ім'я Дгірашанта Дас Ґосвамі."},
+  {year:"2015–2026", place:"Країни Балтії", lat:56.95, lon:24.1,
+   title:"Дікша-ґуру", text:"Ініціюючий духовний учитель. Джапа-семінари, сердечні дитячі програми, курси «Бгаґавад-ґіти» онлайн і щотижневий вісник мудрості."},
+  {year:"2015–2026", place:"Київ, Україна", lat:50.45, lon:30.52,
+   title:"Служіння в Україні", text:"Натхнення, ініціації та духовне керівництво для відданих в Україні."},
+  {year:"26.06.2026", place:"Повернення додому", lat:51.66, lon:-0.40,
+   title:"Відхід", text:"26 червня 2026 року Махараджа залишив тіло. Його приклад відданості й служіння живе в серцях учнів по всьому світу."},
+];
+
+const LEGACY = [
+  {ico:"📿", t:"Інтенсивні джапа-семінари", d:"Глибокі практикуми з медитативного оспівування святих імен."},
+  {ico:"👧", t:"Сердечні дитячі програми", d:"Передавав духовні цінності найменшим — з теплом і грою."},
+  {ico:"📖", t:"Курси «Бгаґавад-ґіти»", d:"Онлайн-навчання та аудіовізуальні презентації для всіх."},
+  {ico:"✉️", t:"Щотижневий вісник мудрості", d:"Натхненні листи з притчами, історіями та гумором."},
+  {ico:"🎵", t:"Музика й кіртан", d:"Альбоми «Above and Beyond» (2020) та «The Big Wheel» (2022)."},
+  {ico:"🌍", t:"Проповідь у двох частинах світу", d:"Десятиліття служіння в Індії та Європі як піонера місії."},
+];
+
+const TIMELINE = [
+  {y:"1972", h:"Зустріч зі свідомістю Крішни", p:"Юнаком приєднується до храму Радги-Крішни в Лондоні; стає брахмачарі."},
+  {y:"1970-ті", h:"Учень Шріли Прабгупади", p:"Приймає притулок у Й.Б.С. А.Ч. Бгактіведанти Свамі Прабгупади та служить як піонер-проповідник."},
+  {y:"1970–2000-ні", h:"Через ашрами життя", p:"Проходить шлях ґріхастги та ванапрастги, проповідуючи в Індії та Європі."},
+  {y:"2015", h:"Санньяса", p:"21 лютого приймає зречений уклад життя й ім'я Дгірашанта Дас Ґосвамі."},
+  {y:"2015–2026", h:"Ініціюючий духовний учитель", p:"Веде учнів у Великій Британії, країнах Балтії та Україні."},
+  {y:"26.06.2026", h:"Відхід", p:"Залишає тіло, повертаючись до Крішни. Вічна пам'ять і вдячність."},
+];
+
+/* ============ STARFIELD ============ */
+(function(){
+  const c=document.getElementById('stars'),x=c.getContext('2d');let w,h,st=[];
+  function rs(){w=c.width=innerWidth;h=c.height=innerHeight;st=[];const n=Math.min(160,Math.floor(w*h/9000));
+    for(let i=0;i<n;i++)st.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+.2,p:Math.random()*Math.PI*2,s:Math.random()*.02+.005});}
+  function draw(){x.clearRect(0,0,w,h);for(const s of st){s.p+=s.s;const a=.35+Math.sin(s.p)*.35;
+    x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fillStyle='rgba(255,230,176,'+a+')';x.fill();}requestAnimationFrame(draw);}
+  rs();draw();addEventListener('resize',rs);
+})();
+
+/* ============ BUILD NUMBERS ============ */
+const numgrid=document.getElementById('numgrid');
+NUMBERS.forEach(n=>{
+  const d=document.createElement('div');d.className='num';
+  d.innerHTML=`<div class="val" data-to="${n.to}" data-plain="${n.plain?1:0}">0</div>
+    <div class="lbl">${n.lbl}</div><div class="sub">${n.sub}</div>`;
+  numgrid.appendChild(d);
+});
+function countUp(el){
+  const to=+el.dataset.to,plain=el.dataset.plain==='1',dur=1500,t0=performance.now();
+  function step(t){let p=Math.min(1,(t-t0)/dur);p=1-Math.pow(1-p,3);
+    let v=Math.round(to*p);el.textContent=plain?String(v):v.toLocaleString('uk');
+    if(p<1)requestAnimationFrame(step);else el.textContent=plain?String(to):to.toLocaleString('uk');}
+  requestAnimationFrame(step);
+}
+
+/* ============ BUILD TIMELINE / LEGACY ============ */
+const tlEl=document.getElementById('timeline');
+TIMELINE.forEach(t=>{const d=document.createElement('div');d.className='tl reveal';
+  d.innerHTML=`<div class="y">${t.y}</div><h4>${t.h}</h4><p>${t.p}</p>`;tlEl.appendChild(d);});
+const lg=document.getElementById('legacygrid');
+LEGACY.forEach(l=>{const d=document.createElement('div');d.className='lcard reveal';
+  d.innerHTML=`<div class="ico">${l.ico}</div><h4>${l.t}</h4><p>${l.d}</p>`;lg.appendChild(d);});
+
+/* ============ LEGEND CHIPS ============ */
+const legend=document.getElementById('legend');
+JOURNEY.forEach((j,i)=>{const c=document.createElement('div');c.className='chip';c.dataset.i=i;
+  c.innerHTML=`<b>${j.year}</b> ${j.place}`;c.onclick=()=>selectNode(i);legend.appendChild(c);});
+
+/* ============ MAP ============ */
+const VIEW={lonMin:-22,lonMax:94,latMin:7,latMax:60};
+const cv=document.getElementById('map'),ctx=cv.getContext('2d');
+const tip=document.getElementById('tip'),detail=document.getElementById('detail');
+let W=0,H=0,DPR=1,nodePts=[],hover=-1,active=-1,anim=0;
+
+function proj(lon,lat){
+  const x=(lon-VIEW.lonMin)/(VIEW.lonMax-VIEW.lonMin)*W;
+  const y=(VIEW.latMax-lat)/(VIEW.latMax-VIEW.latMin)*H;
+  return [x,y];
+}
+function resize(){
+  const holder=cv.parentElement,cw=holder.clientWidth;
+  const ratio=0.60; // height/width
+  W=cw;H=Math.round(cw*ratio);DPR=Math.min(2,window.devicePixelRatio||1);
+  cv.width=W*DPR;cv.height=H*DPR;cv.style.height=H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  nodePts=JOURNEY.map(j=>proj(j.lon,j.lat));
+}
+
+function drawLand(){
+  ctx.lineWidth=1;
+  for(const ring of (window.WORLD_LAND||[])){
+    ctx.beginPath();
+    for(let k=0;k<ring.length;k++){const[lo,la]=ring[k];const[x,y]=proj(lo,la);
+      if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
+    ctx.closePath();
+    ctx.fillStyle='rgba(120,104,180,.13)';ctx.fill();
+    ctx.strokeStyle='rgba(160,140,220,.22)';ctx.stroke();
+  }
+}
+function drawGraticule(){
+  ctx.strokeStyle='rgba(246,200,115,.06)';ctx.lineWidth=1;
+  for(let lo=-20;lo<=90;lo+=10){const[x]=proj(lo,0);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let la=10;la<=60;la+=10){const[,y]=proj(0,la);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+}
+function drawPath(){
+  // glowing connecting route
+  ctx.lineJoin='round';
+  ctx.beginPath();
+  nodePts.forEach((p,i)=>{i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});
+  ctx.strokeStyle='rgba(246,200,115,.30)';ctx.lineWidth=2;ctx.setLineDash([2,7]);ctx.stroke();
+  ctx.setLineDash([]);
+  // moving comet along the route
+  const seg=nodePts.length-1;if(seg>0){
+    const tot=(anim%1)*seg,si=Math.floor(tot),f=tot-si;
+    const a=nodePts[si],b=nodePts[Math.min(si+1,seg)];
+    const cx=a[0]+(b[0]-a[0])*f,cy=a[1]+(b[1]-a[1])*f;
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,14);
+    g.addColorStop(0,'rgba(255,246,224,.95)');g.addColorStop(1,'rgba(246,200,115,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,14,0,7);ctx.fill();
+  }
+}
+function drawNodes(){
+  nodePts.forEach((p,i)=>{
+    const on=(i===hover||i===active);
+    const r=on?9:6;
+    const g=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r*2.6);
+    g.addColorStop(0,'rgba(246,200,115,.55)');g.addColorStop(1,'rgba(246,200,115,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(p[0],p[1],r*2.6,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);
+    ctx.fillStyle=on?'#fff6e0':'#f6c873';ctx.fill();
+    ctx.lineWidth=2;ctx.strokeStyle='rgba(244,146,46,.9)';ctx.stroke();
+  });
+}
+function render(){
+  ctx.clearRect(0,0,W,H);
+  drawGraticule();drawLand();drawPath();drawNodes();
+  anim+=0.0016;requestAnimationFrame(render);
+}
+
+function showTip(i,clientX,clientY){
+  const j=JOURNEY[i];
+  tip.innerHTML=`<div class="ty">${j.year}</div><div class="tp">${j.place}</div><div class="tt">${j.title}</div>`;
+  const rect=cv.getBoundingClientRect();
+  tip.style.left=(nodePts[i][0])+'px';
+  tip.style.top=(nodePts[i][1])+'px';
+  tip.style.opacity='1';
+}
+function hideTip(){tip.style.opacity='0';}
+
+function selectNode(i){
+  active=i;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',+c.dataset.i===i));
+  const j=JOURNEY[i];
+  detail.innerHTML=`<div class="dyear">${j.year}</div><div class="dplace">${j.place}</div>
+    <div class="dtitle">${j.title}</div><p class="dtext">${j.text}</p>`;
+  showTip(i);
+}
+
+function hitTest(mx,my){
+  for(let i=0;i<nodePts.length;i++){const dx=mx-nodePts[i][0],dy=my-nodePts[i][1];
+    if(dx*dx+dy*dy<240)return i;}
+  return -1;
+}
+cv.addEventListener('mousemove',e=>{
+  const r=cv.getBoundingClientRect();const mx=e.clientX-r.left,my=e.clientY-r.top;
+  const i=hitTest(mx,my);hover=i;cv.style.cursor=i>=0?'pointer':'default';
+  if(i>=0)showTip(i);else if(active<0)hideTip();else showTip(active);
+});
+cv.addEventListener('mouseleave',()=>{hover=-1;if(active<0)hideTip();else showTip(active);});
+cv.addEventListener('click',e=>{
+  const r=cv.getBoundingClientRect();const mx=e.clientX-r.left,my=e.clientY-r.top;
+  const i=hitTest(mx,my);if(i>=0)selectNode(i);
+});
+
+addEventListener('resize',()=>{resize();if(active>=0)showTip(active);});
+resize();render();
+
+/* ============ REVEAL + COUNTERS ON SCROLL ============ */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{
+  if(en.isIntersecting){en.target.classList.add('in');
+    if(en.target.id==='numbers')document.querySelectorAll('#numgrid .val').forEach(countUp);
+    io.unobserve(en.target);}
+});},{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+io.observe(document.getElementById('numbers'));
+</script>
+</body>
+</html>
